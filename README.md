@@ -16,63 +16,41 @@ Ensure Python 3 is installed, then install the required packages:
 pip install numpy pandas matplotlib openpyxl
 ```
 
----
+Verify the environment setup by running:
 
-## E1: Environment Verification (`check_setup.py`)
-
-Terminal output after running `python check_setup.py`:
-
-```text
-<Paste check_setup.py here of output python terminal>
+```bash
+python check_setup.py
 ```
 
----
-
-## E2: Commit History (`git log`)
-
-Output of `git log --oneline --graph`:
-
-```text
-<Paste --graph --oneline git here log of output>
-```
+This prints the installed versions of Python, NumPy, Pandas, and Matplotlib, along with the roll number and date of birth added during the Git branching and GitHub round-trip exercises, and opens a smoke-test plot window.
 
 ---
 
-## E4: Merge Conflict Resolution
+## Git Workflow Summary (E2–E5)
 
-* **Version kept:** `<e.g., LaTeX-formatted label r'$I_D$ (mA)'>`
-* **Reason:** `<Write 1-2 sentences explaining which version you kept and why.>`
-
----
-
-## E5: GitHub Round-Trip Verification
-
-* **Round-trip commit hash:** `<Paste the commit hash from git log -1 --oneline here>`
+* **`.gitignore`:** Configured to exclude simulator and temporary artifacts (`*.log`, `*.out`).
+* **Branching & Merging (`branch-check`):** Created a separate branch to add the roll number print statement in `check_setup.py`, committed the change, and merged it back into `main`.
+* **Merge Conflict Resolution (`rogue-label`):** Deliberately edited the same axis-label line on two branches to trigger a merge conflict, resolved the conflict by keeping the clean LaTeX-formatted mathematical axis label for publication-quality plots, and committed the resolution.
+* **GitHub Sync:** Published the repository to GitHub, cloned it into a separate local directory, committed the date of birth update, pushed to `origin/main`, and pulled the commit back into the primary local repository.
 
 ---
 
-## How to Run the Scripts (E6–E12)
+## Repository Contents & How to Run
 
-Keep all CSV/Excel data files in the repository directory so relative paths work without modification.
+Keep all CSV/Excel data files (such as `MOSFET_ID_VDS.csv`) in the repository directory so relative paths work without modification.
 
-| Exercise | Script Name | Description | How to Run |
+| Exercise | File | Description | How to Run |
 | :--- | :--- | :--- | :--- |
-| **E1–E5** | `check_setup.py` | Verifies Python/package setup and Git exercises | `python check_setup.py` |
-| **E6** | `<e6_read_data.py>` | Loads $I_D\text{–}V_{DS}$ dataset; prints columns, shape, and summary | `python <e6_read_data.py>` |
-| **E7** | `<e7_output_char.py>` | Plots $I_D\text{–}V_{DS}$ family of curves (saved at 300 dpi) | `python <e7_output_char.py>` |
-| **E8** | `<e8_conductance.py>` | Computes and plots $g_d = dI_D/dV_{DS}$ via `np.gradient` | `python <e8_conductance.py>` |
-| **E9** | `<e9_transconductance.py>` | Plots $I_D$ and $g_m$ side by side; marks peak $g_m$ | `python <e9_transconductance.py>` |
-| **E10** | `<e10_vt_extraction.py>` | Extracts threshold voltage $V_T$ using `np.polyfit` | `python <e10_vt_extraction.py>` |
-| **E11** | `<e11_diode_iv.py>` | Plots diode $I\text{–}V$ curves across temperatures (saved at 350 dpi) | `python <e11_diode_iv.py>` |
-| **E12** | `<e12_mosfet_spice.py>` | Plots analytical SPICE Level 1 & Level 3 $I_D\text{–}V_{DS}$ curves (350 dpi) | `python <e12_mosfet_spice.py>` |
-
----
-
-## Key Extracted Results
-
-* **E8 – Output Resistance ($r_o = 1/g_d$ at highest $V_{GS}$ in saturation):** `<value> kΩ`
-* **E9 – Peak Transconductance ($g_{m,\text{max}}$):** `<value> mS at V_GS = <value> V`
-* **E10 – Extracted Threshold Voltage ($V_T$):** `<value> V`* 51b0a10 third print statement
+| **E1–E5** | `check_setup.py` | Verifies Python/package installation and Git exercises | `python check_setup.py` |
+| **E6** | `idvdplt.py` | Loads `MOSFET_ID_VDS.csv` and inspects columns, shape, and summary statistics | `python idvdplt.py` |
+| **E7** | `plttidvd.py` | Plots the MOSFET $I_D\text{–}V_{DS}$ family of output characteristics (`output_characteristics.png`, 300 dpi) | `python plttidvd.py` |
+| **E8** | `output_conduct.py` | Computes differential output conductance $g_d = dI_D/dV_{DS}$ using `np.gradient` and plots it | `python output_conduct.py` |
+| **E9** | `trans_conduct.py` | Plots transfer characteristics ($I_D\text{–}V_{GS}$) and transconductance ($g_m$) side by side using `plt.subplots` | `python trans_conduct.py` |
+| **E10** | `lin_plot.py`, `10th.py` | Performs linear extrapolation using `np.polyfit` to estimate threshold voltage $V_T$ | `python 10th.py` / `python lin_plot.py` |
+| **E11** | `11th.py` | Loads and plots diode $I\text{–}V$ characteristics across ambient temperatures (saved at 350 dpi) | `python 11th.py` |
+| **E12** | `12th.py` | Computes and plots analytical n-channel MOSFET $I_D\text{–}V_{DS}$ curves using SPICE Level 1 and Level 3 models (saved at 350 dpi) | `python 12th.py` |
+| **Bonus** | `bonus1.py`, `bonus2.py` | Additional EDA plotting and analysis scripts | `python bonus1.py` / `python bonus2.py` |
+````[cite: 27, 37]
 * 4de46c9 second print statement
 * ccee3a4 initial print statement
 * e42ac82 add gitignore for logs and outputs
